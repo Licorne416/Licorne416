@@ -215,33 +215,72 @@
                 </div>
 
                 
-                <!-- GPS Direct & Parking -->
+             <!-- ACCÈS & TRANSPORTS (2 ONGLETS VISUELS) -->
                 <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
-                    <div class="flex items-center justify-between flex-wrap gap-4 border-b border-amber-900/10 pb-4">
-                        <div class="flex items-center gap-3">
-                            <div class="bg-[#c86d2a]/10 p-3 rounded-2xl text-2xl text-[#c86d2a] border border-[#c86d2a]/20">📍</div>
-                            <div>
-                                <span class="text-[10px] font-black text-[#c86d2a] uppercase tracking-widest block" data-i18n="gps_tag">Cap sur Belle Plagne</span>
-                                <h3 class="text-xl sm:text-2xl font-black text-[#1b2b48]" data-i18n="gps_title">Itinéraire Direct vers le Parking Haut</h3>
-                            </div>
+                    <div class="flex items-center gap-3 border-b border-amber-900/10 pb-4">
+                        <div class="bg-[#c86d2a]/10 p-3 rounded-2xl text-2xl text-[#c86d2a] border border-[#c86d2a]/20">📍</div>
+                        <div>
+                            <span class="text-[10px] font-black text-[#c86d2a] uppercase tracking-widest block" data-i18n="gps_tag">Cap sur Belle Plagne</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-[#1b2b48]" data-i18n="transport_main_title">Choisissez votre moyen de transport</h3>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <a href="https://maps.google.com/?cid=15568267520634610363" target="_blank" class="bg-[#1b2b48] hover:bg-slate-900 text-amber-300 py-3.5 px-4 rounded-2xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-md border border-amber-500/30">
-                            🗺️ <span data-i18n="gps_google">Ouvrir dans Google Maps</span> →
-                        </a>
-                        <a href="https://waze.com/ul?q=Parking%20Haut%20Belle%20Plagne&navigate=yes" target="_blank" class="bg-[#c86d2a] hover:bg-amber-700 text-white py-3.5 px-4 rounded-2xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-md">
-                            🚗 <span data-i18n="gps_waze">Lancer avec Waze</span> →
+                    <!-- Sélecteur 2 vignettes -->
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                        <!-- Bouton Voiture -->
+                        <button type="button" onclick="selectTransport('car')" id="btn-trans-car" class="trans-selector group rounded-2xl overflow-hidden border-2 border-[#c86d2a] bg-amber-50/80 shadow-md transition text-center flex flex-col">
+                            <div class="aspect-[16/9] w-full overflow-hidden">
+                                <img src="Voiture.jpeg" alt="Voiture" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            </div>
+                            <span class="py-2.5 px-2 text-xs sm:text-sm font-black text-[#1b2b48] block" data-i18n="trans_tab_car">🚗 Voiture</span>
+                        </button>
+
+                        <!-- Bouton Train -->
+                        <button type="button" onclick="selectTransport('train')" id="btn-trans-train" class="trans-selector group rounded-2xl overflow-hidden border-2 border-transparent bg-white/70 opacity-75 hover:opacity-100 transition text-center flex flex-col">
+                            <div class="aspect-[16/9] w-full overflow-hidden">
+                                <img src="Train_Vieux.jpeg" alt="Train" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            </div>
+                            <span class="py-2.5 px-2 text-xs sm:text-sm font-black text-[#1b2b48] block" data-i18n="trans_tab_train">🚆 Train</span>
+                        </button>
+                    </div>
+
+                    <!-- PANNEAU 1 : VOITURE (AFFICHÉ PAR DÉFAUT) -->
+                    <div id="panel-trans-car" class="trans-panel space-y-4 pt-2">
+                        <h4 class="font-black text-base sm:text-lg text-[#1b2b48]" data-i18n="gps_title">Itinéraire Direct vers le Parking Haut</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <a href="https://maps.google.com/?cid=15568267520634610363" target="_blank" rel="noopener" class="bg-[#1b2b48] hover:bg-slate-900 text-amber-300 py-3.5 px-4 rounded-2xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-md border border-amber-500/30">
+                                🗺️ <span data-i18n="gps_google">Ouvrir dans Google Maps</span> →
+                            </a>
+                            <a href="https://waze.com/ul?q=Parking%20Haut%20Belle%20Plagne&navigate=yes" target="_blank" rel="noopener" class="bg-[#c86d2a] hover:bg-amber-700 text-white py-3.5 px-4 rounded-2xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-md">
+                                🚗 <span data-i18n="gps_waze">Lancer avec Waze</span> →
+                            </a>
+                        </div>
+                        <div class="bg-white/80 p-4 rounded-2xl border border-amber-900/10 text-xs sm:text-sm text-slate-700 space-y-2">
+                            <p><strong class="text-[#c86d2a]" data-i18n="parking_summer_title">☀️ Saison d'Été :</strong> <span data-i18n="parking_summer_desc">Stationnement 100 % gratuit sur l'ensemble du parking amont !</span></p>
+                            <p><strong class="text-[#1b2b48]" data-i18n="parking_winter_title">❄️ Saison d'Hiver :</strong> <span data-i18n="parking_winter_desc">Payant, mais un accès dépose-minute gratuit est autorisé pour vous garer temporairement au plus près du bâtiment et décharger vos bagages facilement.</span></p>
+                        </div>
+                        <a href="https://www.la-plagne.com/decouvrir-la-plagne/pratique/comment-venir" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full sm:w-auto bg-white hover:bg-amber-50 text-[#1b2b48] border border-amber-900/20 px-4 py-2.5 rounded-xl text-xs font-bold transition shadow-sm">
+                            🌐 <span data-i18n="btn_laplagne_access">Infos route, parkings & accès sur la-plagne.com</span> →
                         </a>
                     </div>
 
-                    <div class="bg-white/80 p-4 rounded-2xl border border-amber-900/10 text-xs sm:text-sm text-slate-700 space-y-2">
-                        <p><strong class="text-[#c86d2a]" data-i18n="parking_summer_title">☀️ Saison d'Été :</strong> <span data-i18n="parking_summer_desc">Stationnement 100% Gratuit sur l'ensemble du parking amont !</span></p>
-                        <p><strong class="text-[#1b2b48]" data-i18n="parking_winter_title">❄️ Saison d'Hiver :</strong> <span data-i18n="parking_winter_desc">Payant, mais un accès dépose-minute gratuit est autorisé pour vous garer temporairement au plus près du bâtiment et décharger vos bagages facilement.</span></p>
+                    <!-- PANNEAU 2 : TRAIN (MASQUÉ AU DÉPART) -->
+                    <div id="panel-trans-train" class="trans-panel hidden space-y-4 pt-2">
+                        <div class="flex flex-col sm:flex-row gap-4 items-start bg-white/80 p-4 rounded-2xl border border-amber-900/10">
+                            <img src="Bus+Taxi.jpeg" alt="Bus et Taxi vers Belle Plagne" class="w-full sm:w-44 h-36 object-cover rounded-xl shadow-sm shrink-0 border border-amber-900/10">
+                            <div class="text-xs sm:text-sm text-slate-700 space-y-3" data-i18n="train_details">
+                                <p><strong class="text-[#1b2b48]">🚉 Gare d'Aime-La-Plagne (recommandée) :</strong><br>• <strong>Bus ligne S71 :</strong> liaison directe jusqu'à <strong>Belle Plagne</strong> (réservation fortement conseillée à l'avance).</p>
+                                <div class="bg-amber-50 border border-amber-300/80 p-3 rounded-xl text-amber-950">
+                                    <p><strong>⚠️ Gares de Landry ou Moûtiers :</strong> aucune navette n'emmène directement à Belle Plagne (les lignes S72 et S66 desservent uniquement Montchavin ou Champagny). Il faudra <strong>obligatoirement prendre un taxi</strong>.</p>
+                                </div>
+                                <p><strong class="text-[#c86d2a]">🚖 Taxis / VTC :</strong> prise en charge directe au départ des gares d'Aime, Landry ou Moûtiers jusqu'au pied de la résidence.</p>
+                            </div>
+                        </div>
+                        <a href="https://www.la-plagne.com/decouvrir-la-plagne/pratique/comment-venir" target="_blank" rel="noopener" class="w-full bg-[#1b2b48] hover:bg-slate-900 text-amber-300 py-3.5 px-4 rounded-2xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-md border border-amber-500/30">
+                            🚌 <span data-i18n="btn_train_links">Horaires bus S71 & liste des taxis sur la-plagne.com</span> →
+                        </a>
                     </div>
                 </div>
-
 
                 <!-- Codes d'accès & Casier (Sécurisé) -->
                 <div class="glass-card-dark rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-amber-500/20 space-y-6">
