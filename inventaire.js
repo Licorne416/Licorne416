@@ -231,20 +231,29 @@
   const photoErrors = {};
   let state = loadDraft() || freshState();
 
+  const INV_EXPIRATION_MS = 2 * 24 * 60 * 60 * 1000; // 2 jours
+
   function freshState() {
-    return { view: 'identity', prenom: '', nom: '', arrivee: '', depart: '', room: 0, items: {} };
+    return { view: 'identity', prenom: '', nom: '', arrivee: '', depart: '', room: 0, items: {}, ts: Date.now() };
   }
 
   function loadDraft() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? Object.assign(freshState(), JSON.parse(raw)) : null;
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed.ts && Date.now() - parsed.ts > INV_EXPIRATION_MS) {
+        localStorage.removeItem(STORAGE_KEY);
+        return null;
+      }
+      return Object.assign(freshState(), parsed);
     } catch (e) {
       return null;
     }
   }
 
   function save() {
+    if (!state.ts) state.ts = Date.now();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
@@ -506,7 +515,10 @@
           <h4 class="text-lg sm:text-xl font-black text-amber-300">${t('welcome_back', { name: esc(state.prenom) })}</h4>
           <p class="text-[11px] text-slate-400">💾 ${t('saved_hint')}</p>
         </div>
-        <button type="button" data-action="edit-identity" class="${BTN_GHOST}">${t('edit_info')}</button>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" data-action="edit-identity" class="${BTN_GHOST}">${t('edit_info')}</button>
+          <button type="button" data-action="reset" class="${BTN_GHOST} text-red-200 hover:bg-red-500/20">${t('reset_btn')}</button>
+        </div>
       </div>
       <div class="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-2">
         <div class="flex items-center justify-between text-xs font-bold">
